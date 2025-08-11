@@ -4,7 +4,7 @@ LABEL org.opencontainers.image.authors="Badr @pythops"
 
 # Add focal main repo
 RUN echo "deb http://ports.ubuntu.com/ubuntu-ports/ focal main" >> /etc/apt/sources.list  && \
-    apt update
+    apt-get update
 
 RUN rm /var/lib/dpkg/info/libc-bin.* && \ 
     apt-get clean && \
@@ -12,7 +12,7 @@ RUN rm /var/lib/dpkg/info/libc-bin.* && \
     apt-get install libc-bin
 
 # Nvidia required packages
-RUN apt install -y \
+RUN apt-get install -y \
         libgles2 \
         libpangoft2-1.0-0 \
         libxkbcommon0 \
@@ -40,13 +40,13 @@ RUN apt install -y \
         libffi7 \
         libvulkan1 \
         libssl1.1 && \
-        apt install -y wget cpio busybox && \
+        apt-get install -y wget cpio busybox && \
         wget http://launchpadlibrarian.net/354032550/libffi6_3.2.1-8_arm64.deb && \
         dpkg -i libffi6_3.2.1-8_arm64.deb
 
 
 # Additional tools
-RUN apt install -y \
+RUN apt-get install -y \
         systemd \
         bash-completion \
         build-essential \

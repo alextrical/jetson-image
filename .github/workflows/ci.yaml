@@ -81,8 +81,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt update
-          sudo apt install -y podman qemu-user-static pigz
+          sudo apt-get update
+          sudo apt-get install -y podman qemu-user-static pigz
           sudo systemctl start systemd-binfmt.service
 
       - name: Free Disk Space

@@ -11,7 +11,7 @@ RUN echo "" >> /etc/apt/sources.list.d/ubuntu.sources && \
     echo "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg" >>/etc/apt/sources.list.d/ubuntu.sources
 
 # Nvidia required packages
-RUN apt update && apt install -y \
+RUN apt-get update && apt-get install -y \
         libgles2 \
         libpangoft2-1.0-0 \
         libxkbcommon0 \
@@ -48,7 +48,7 @@ RUN apt update && apt install -y \
         efibootmgr
 
 # Additional tools
-RUN apt install -y \
+RUN apt-get install -y \
         systemd \
         bash-completion \
         build-essential \
